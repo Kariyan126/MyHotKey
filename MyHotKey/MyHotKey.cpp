@@ -6,7 +6,6 @@
 #define HOTKEY_SHUTDOWN 1
 #define HOTKEY_SLEEP 2
 #define HOTKEY_RESTART 3
-#define HOTKEY_REMOVE_D_DRIVE 4
 #define HOTKEY_REMOVE_E_DRIVE 5
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -60,7 +59,6 @@ int WINAPI WinMain(
 	RegisterHotKey(hwnd, HOTKEY_SHUTDOWN, MOD_CONTROL, VK_F12);
 	RegisterHotKey(hwnd, HOTKEY_SLEEP, MOD_CONTROL | MOD_SHIFT | MOD_ALT, 'S');
 	RegisterHotKey(hwnd, HOTKEY_RESTART, MOD_CONTROL | MOD_SHIFT | MOD_ALT, 'R');
-	RegisterHotKey(hwnd, HOTKEY_REMOVE_D_DRIVE, MOD_SHIFT | MOD_WIN, 'D');
 	RegisterHotKey(hwnd, HOTKEY_REMOVE_E_DRIVE, MOD_SHIFT | MOD_WIN, 'E');
 
 	while (GetMessage(&msg, NULL, 0, 0))
@@ -92,11 +90,6 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 		case HOTKEY_RESTART:
 			ShellExecuteW(NULL, L"open", L"shutdown.exe", L"/r /t 0", NULL, SW_HIDE);
-			break;
-
-		case HOTKEY_REMOVE_D_DRIVE:
-			ShellExecuteW(NULL, L"open", L"USB_Disk_Eject.exe", L"/REMOVELETTER D", NULL, SW_HIDE);
-			MessageBeep(MB_ICONINFORMATION);
 			break;
 
 		case HOTKEY_REMOVE_E_DRIVE:
